@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Weather App</h2>
+<input id="city" placeholder="City">
+<input id="region" placeholder="Region">
+<button onclick="getWeather()">Get Weather</button>
+
+<p id="result"></p>
+
+<script>
+function getWeather() {
+    console.log("Button was clicked!"); // This should show up in the console
+    const city = document.getElementById("city").value;
+    
+    fetch("http://localhost:3000/weather", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            city: document.getElementById("city").value,
+            region: document.getElementById("region").value
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("result").innerHTML = 
+    "City: " + data.location.city + "<br>" + 
+    "Region: " + data.location.region + "<br>" + 
+    "Temp: " + data.weather.temperature + "°C<br>" + 
+    "Condition: " + data.weather.condition;
+    });
+}
+</script>
+
+</body>
+</html>
